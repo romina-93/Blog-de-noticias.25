@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block contenido_cuerpo %}
+	<p>
+		<h1>
+			DETALLE DEL CONTENIDO <br>{{contenido.titulo}}
+
+		</h1>
+		<div class="lista_contenidos">
+            <img src="{{ contenido.imagen.url }}" width="300" height="300">
+            <p><strong> TITULO: </strong>{{contenido.titulo}}</p>
+            <p><strong> RESUMEN: </strong>{{contenido.resumen}}</p>
+            <p><strong> AUTOR: </strong>{{contenido.autor}}</p>
+            <p><strong> CATEGORIA: </strong>{{contenido.categoria}}</p>
+            <p><strong> PUBLICADO EL:</strong> {{ contenido.fecha|date:"d/m/Y" }}</p>
+
+		</div>
+		<div>
+		<h1>COMENTARIOS</h1>
+
+		{% for c in contenido.misComentarios %}
+			<p>{{c.texto}} / {{c.usuario}}
+			 {% if c.usuario == user or user.is_staff %}
+			  <a href="{% url 'comentarios:path_eliminar_comentario' c.pk %} ">Eliminar</a>
+			 {% endif %}
+			</p>
+		{% endfor %}
+
+		{% if user.is_authenticated %}
+		<form method="POST" action = "{% url 'comentarios:path_comentar' contenido.pk %}">{% csrf_token %}
+		<textarea type="text" name="comentario" rows="5" cols ="30"> </textarea>
+		<button type="submit">COMENTAR</button>
+		</form>
+		{% endif %}
+	</div>
+	</p>
+{% endblock contenido_cuerpo %}

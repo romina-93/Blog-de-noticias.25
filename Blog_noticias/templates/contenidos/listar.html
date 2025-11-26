@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block contenido_cuerpo %}
+	<p>
+		<h1>
+			TODAS LAS NOTICIAS <br>
+			{% if user.is_staff %}
+			<a href="{% url 'contenidos:path_crear_contenidos' %}">Crear nuevo</a>
+		</h1>
+		    {% endif %}
+		
+		<div>CATEGORIAS:
+			{% for c in categoria %}
+			<a href="{% url 'contenidos:path_filtro_categoria' c.pk %}">{{c.nombre}}</a>
+			{% endfor %}
+		</div>
+		<div>ORDENAR:
+			<a href="{% url 'contenidos:path_listar_contenidos' %}?orden=dsc">Fecha reciente /</a>
+			<a href="{% url 'contenidos:path_listar_contenidos' %}?orden=asc">Fechas anteriores</a>
+		</div>
+
+		<div class="ul_contenidos">
+		{% for c in contenidos %}
+		  <ul class="ul_contenidos"></ul>
+               <img src="{{c.imagen.url}}" width="300">
+			    <p>{{c.nombre}}</p>
+			    <h2>{{c.titulo}}</h2>
+                <p class="resumen">{{c.resumen}}</p>
+                <!--<p class="cuerpo">{{c.cuerpo}}</p>... -->
+                <p class="meta">Autor: {{c.autor}} | Categoría: {{c.categoria}}</p>
+                <a href="{% url 'contenidos:path_detalle_contenidos' c.pk %}">Más detalles</a>
+
+               {% if user.is_staff %}
+               <a href="{% url 'contenidos:path_modificar_contenidos' c.pk %}">Editar</a>
+               <a href="{% url 'contenidos:path_borrar_contenidos' c.pk %}">Eliminar</a>
+		       {% endif %}
+			</ul>
+   
+		{% endfor %}
+</div>
+
+
+{% endblock contenido_cuerpo %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block contenido_cuerpo %}
+	<p>
+	   <h1>
+		   FILTRADO POR <br>{{nombre_categoria}}
+	   </h1>
+		<div class="lista_categoria">
+			{% for c in contenidos %}
+				<ul class="ul_contenidos">
+					<img src="{{c.imagen.url}}" width="300">
+					<h4>{{c.titulo}}</h4>
+					<p class="meta">Autor: {{c.autor}} | Categoría: {{c.categoria}}</p>
+					<a href="{% url 'contenidos:path_detalle_contenidos' c.pk %}">Más detalles</a>
+					{% if c.usuario == user or user.is_staff %}
+					<a href="{% url 'contenidos:path_modificar_contenidos' c.pk %}">Editar</a>
+					<a href="{% url 'contenidos:path_borrar_contenidos' c.pk %}">Eliminar</a>
+					{% endif %}
+				</ul>
+
+			{% endfor %}
+		</div>
+	</p>
+{% endblock contenido_cuerpo %}

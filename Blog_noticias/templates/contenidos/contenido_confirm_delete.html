@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block contenido_cuerpo %}
+	
+	<form method="post">{% csrf_token %}
+    	<p>Estas seguro que desaa eliminar: "{{ object }}"?</p>
+	    {{ form }}
+	    <input type="submit" value="CONFIRMAR">
+	    <a href="{% url 'contenidos:path_listar_contenidos' %}"> CANCELAR</a>
+	</form>
+
+{% endblock contenido_cuerpo %}

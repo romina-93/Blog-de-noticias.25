@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block contenido_cuerpo %}
+	<p>
+		<h1>
+			CATEGORIAS
+		</h1>
+		<div class="lista_contenidos">
+			{% for c in categorias %}
+              <div>
+                   <h2>{{c.nombre}}</h2>
+                   <a href="{% url 'contenidos:path_filtro_categorias' c.pk %}">
+                        <img src="{{ c.imagen.url }}" width="400" height="300">
+                   </a>
+               </div>
+			{% endfor %}
+			
+		</div>
+	</p>
+{% endblock contenido_cuerpo %}

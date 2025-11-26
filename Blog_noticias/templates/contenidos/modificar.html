@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block contenido_cuerpo %}
+	<p>
+		<h1>
+			MODIFICAR CONTENIDO {{contenido.nombre}}
+		</h1>
+		<div>
+			<form method="POST" enctype="multipart/form-data">{% csrf_token %}
+				{{form.as_p}}
+				<button type="submit">MODIFICAR</button>
+
+			</form>
+		</div>
+	</p>
+{% endblock contenido_cuerpo %}

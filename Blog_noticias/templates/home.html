@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block contenido_cuerpo %}
+
+    <!-- Sección de resultados de búsqueda -->
+    {% if query %}
+    <section class="resultados-busqueda">
+        <h2>🔎 Resultados para "{{ query }}"</h2>
+        <ul>
+            {% for noticia in resultados %}
+                <li>
+                    <a href="{% url 'contenidos:path_detalle_contenidos' noticia.pk %}">
+                        {{ noticia.titulo }}
+                    </a>
+                    <p>{{ noticia.resumen|truncatewords:20 }}</p>
+                </li>
+            {% empty %}
+                <p>No se encontraron resultados.</p>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+<div class="layout-home">
+    <section class="home-intro">
+        <h1>Bienvenidos a <span class="marca">Onda Actual</span></h1>
+        
+        <p>
+            En este espacio encontrarás las noticias más recientes, relevantes y confiables sobre 
+            <strong>medio ambiente, salud, cultura, educación y demás</strong>.
+        </p>
+        
+        <p>
+            Nuestro objetivo es mantenerte informado con contenido claro, verificado y de interés, 
+            para que puedas entender lo que sucede en nuestra provincia del <strong>Chaco</strong>.
+        </p>
+        
+        <p>
+            Explora nuestras <a href="{% url 'categorias:path_listar_categorias' %}">categorías</a> 
+            y mantente siempre un paso adelante con las novedades que marcan la agenda del día.
+        </p>
+    </section>
+
+    <aside class="sidebar">
+        <section class="noticias-recientes">
+            <h2>📰 Noticias recientes</h2>
+            <ul>
+                {% for c in noticias_recientes %}
+                    <li>
+                        <a href="{% url 'contenidos:path_detalle_contenidos' c.pk %}">
+                            {{ c.titulo }}
+                        </a>
+                        <small>({{ c.fecha|date:"d/m/Y" }})</small>
+                    </li>
+                {% empty %}
+                    <p>No hay noticias disponibles.</p>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="noticias-relevantes">
+            <h2>⭐ Noticias relevantes</h2>
+            <ul>
+                {% for r in noticias_relevantes %}
+                    <li>
+                        <a href="{% url 'contenidos:path_detalle_contenidos' r.pk %}">
+                            {{ r.titulo }}
+                        </a>
+                        <small>({{ r.fecha|date:"d/m/Y" }})</small>
+                    </li>
+                {% empty %}
+                    <p>No hay noticias relevantes.</p>
+                {% endfor %}
+            </ul>
+        </section>
+    </aside>
+</div>
+{% endblock contenido_cuerpo %}
+
